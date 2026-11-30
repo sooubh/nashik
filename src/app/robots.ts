@@ -33,9 +33,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
       {
-        userAgent: 'ClaudeBot',
+        userAgent: 'Claude-SearchBot',
         allow: '/',
       },
+      // Preserve the existing training-crawler policy; search access is independent.
+      { userAgent: 'ClaudeBot', allow: '/' },
     ],
     sitemap: `${SITE_CONFIG.canonicalUrl}/sitemap.xml`,
   };

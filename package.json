@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "validate:build": "node scripts/build-validator.mjs",
     "indexnow": "node scripts/ping-indexnow.mjs",
-    "test:seo": "node scripts/test-seo-integrity.cjs"
+    "test:seo": "node scripts/test-seo-integrity.cjs",
+    "test:seo:http": "node scripts/test-seo-http.mjs",
+    "seo:crawl": "node scripts/verify-seo-http.mjs"
   },
   "repository": {
     "type": "git",
