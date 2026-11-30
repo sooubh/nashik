@@ -4,22 +4,14 @@ This checklist contains all hard blockers and external credential/manual steps t
 
 ---
 
-## 1. Cloudflare Dashboard: Stop Disallowing GoogleOther (CRITICAL BLOCKER)
+## 1. Verify Cloudflare edge crawler access
 
-**Problem:** Cloudflare's edge proxy is injecting `User-agent: GoogleOther Disallow: /` into `https://nashik.sooubh.in/robots.txt`. Google Search Console uses `GoogleOther` to fetch `sitemap.xml`, which is why GSC reports *"Sitemap could not be read"*.
+The prior report described an edge-managed robots.txt conflict, but the current production state must be measured. Googlebot is the crawler for Google Search; blocking GoogleOther alone does not prove the cause of a Search Console sitemap error.
 
-**Exact Steps to Fix:**
-1. Log into your **Cloudflare Dashboard** (https://dash.cloudflare.com).
-2. Select the domain **`sooubh.in`**.
-3. Go to **AI** > **AI Scrapers and Crawlers** (or **Security** > **Bots**).
-4. Look for the toggle **"Block AI Scrapers and Crawlers"** or **"Cloudflare Managed robots.txt"**.
-5. **Turn off** the Managed robots.txt option OR under custom rules, ensure `GoogleOther`, `Google-Sitemaps`, and verified search bots are excluded from Disallow rules.
-6. Go to **Caching** > **Configuration** > click **Purge Everything** to clear the cached `robots.txt` from the edge.
-7. Verify live by running:
-   ```bash
-   curl -s https://nashik.sooubh.in/robots.txt | grep -i "GoogleOther"
-   ```
-   Confirm that `GoogleOther` is no longer disallowed.
+1. Run `npm run seo:crawl` against the live canonical site. Review the JSON report and check the actual robots.txt and sitemap.xml status.
+2. In Cloudflare, check managed robots.txt, bot rules, challenges and security events for verified search crawlers. Keep existing AI-training preferences; do not disable all protections.
+3. If needed, adjust only conflicting search crawler rules and purge the affected robots.txt/sitemap.xml URLs.
+4. Retest the live endpoints and check Search Console's sitemap report. A simulated User-Agent does not verify access from a real crawler IP.
 
 ---
 
@@ -42,7 +34,7 @@ This checklist contains all hard blockers and external credential/manual steps t
      - `https://nashik.sooubh.in/places/sula-vineyards`
      - `https://nashik.sooubh.in/places/harihar-fort`
      - `https://nashik.sooubh.in/places/panchavati-kalaram`
-     - `https://nashik.sooubh.in/places/saptashrungi-gad`
+     - `https://nashik.sooubh.in/places/saptashrungi-devi`
      - `https://nashik.sooubh.in/guides`
      - `https://nashik.sooubh.in/trivio`
    - For each URL, after test completes, click **"Request Indexing"**.
@@ -58,7 +50,7 @@ This checklist contains all hard blockers and external credential/manual steps t
 4. In **URL Inspection**, enter `https://nashik.sooubh.in/` > click **Live URL** > click **Request Indexing**.
 5. Check **IndexNow** tab:
    - Confirm that key `b8d32d0c5a274ffab6ee2088f58b688d` at `https://nashik.sooubh.in/b8d32d0c5a274ffab6ee2088f58b688d.txt` is verified.
-   - Automated submissions from our `npm run indexnow` script will register here.
+   - Run `npm run indexnow` for a dry run; after a successful live crawl and deployment, run `npm run indexnow -- --submit` to explicitly submit the deployed sitemap URLs.
 
 ---
 
@@ -79,4 +71,4 @@ If you wish to query GSC and Bing directly from agent tools in Antigravity:
 
 1. **Main Domain Interlink:** Ensure your main domain `https://sooubh.in` contains a prominent contextual backlink to `https://nashik.sooubh.in`.
 2. **Play Store App Link:** Ensure the Trivio Android App store listing links to `https://nashik.sooubh.in` as its official developer website.
-3. **Google Business Profile:** Create a local entity presence for Trivio / Nashik Explore Guide.
+3. **Google Business Profile:** Only create a profile if the business meets Google's eligibility rules for in-person customer contact; an online-only app is generally ineligible.

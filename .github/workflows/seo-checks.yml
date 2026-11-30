@@ -1,7 +1,7 @@
 name: SEO and build checks
 on:
   pull_request:
-    branches: [main]
+    branches: [main, fix/technical-seo-integrity]
   push:
     branches: [main]
   workflow_dispatch:
@@ -20,6 +20,21 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:seo
+      - run: npm run test:seo:http
       - run: node scripts/verify-seo-audit.mjs
       - run: node scripts/verify-platform.mjs
       - run: npm run build
+      - name: Crawl production build
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/trivio-seo-server.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/robots.txt >/dev/null; then break; fi
+            sleep 2
+          done
+          SEO_BASE_URL=http://127.0.0.1:3100 npm run seo:crawl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-crawl-report
+          path: seo-crawl-report.json
+          if-no-files-found: ignore
