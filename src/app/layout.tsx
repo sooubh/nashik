@@ -45,15 +45,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: `${SITE_CONFIG.canonicalUrl}/`,
-    languages: {
-      'en': `${SITE_CONFIG.canonicalUrl}/`,
-      'mr': `${SITE_CONFIG.canonicalUrl}/mr`,
-      'hi': `${SITE_CONFIG.canonicalUrl}/hi`,
-      'x-default': `${SITE_CONFIG.canonicalUrl}/`,
-    },
-  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -119,9 +110,6 @@ export default function RootLayout({
         },
         sameAs: [
           SITE_CONFIG.playStoreUrl,
-          'https://twitter.com',
-          'https://instagram.com',
-          'https://youtube.com',
         ],
       },
       {
@@ -177,8 +165,6 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/images/trivio/hero-temple-cutout.webp" type="image/webp" fetchPriority="high" />
-        <link rel="preload" as="image" href="/images/trivio/hero-sky.webp" type="image/webp" fetchPriority="high" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <script
           type="application/ld+json"

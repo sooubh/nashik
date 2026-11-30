@@ -298,8 +298,9 @@ assert(fs.existsSync(appPreviewPath) && fs.statSync(appPreviewPath).size > 10000
 const layoutPath = path.join(ROOT_DIR, 'src/app/layout.tsx');
 if (fs.existsSync(layoutPath)) {
   const layoutCode = fs.readFileSync(layoutPath, 'utf8');
-  assert(layoutCode.includes('rel="preload" as="image" href="/images/trivio/hero-sky.webp"'), 'Root layout preloads hero sky WebP');
-  assert(layoutCode.includes('rel="preload" as="image" href="/images/trivio/hero-temple-cutout.webp"'), 'Root layout preloads hero temple cutout WebP');
+  const heroCode = fs.readFileSync(path.join(ROOT_DIR, 'src/components/landing/HeroSection.tsx'), 'utf8');
+  assert(!layoutCode.includes('rel="preload" as="image" href="/images/trivio/hero-'), 'No global landing-only image preloads');
+  assert(heroCode.includes('/images/trivio/hero-sky.webp') && heroCode.includes('/images/trivio/hero-temple-cutout.webp') && (heroCode.match(/\bpriority\b/g) || []).length >= 2, 'Landing hero images keep local priority');
 } else {
   assert(false, 'src/app/layout.tsx exists');
 }
