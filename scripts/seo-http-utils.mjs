@@ -63,6 +63,12 @@ export async function get(url, type, agent = 'Trivio-SEO-Check/1.0') {
 export function attrs(tag) {
   return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map(m => [m[1].toLowerCase(), decode(m[2] ?? m[3] ?? m[4])]));
 }
+// WHATWG URL serialization treats a bare origin and its root slash as the same URL.
+// Keep non-root trailing slashes, queries, fragments and origins strictly checked.
+function sameCanonical(actual, expected) {
+  try { return new URL(actual).href === new URL(expected).href; }
+  catch { return false; }
+}
 export function inspectPage(html, headers, canonicalUrl) {
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
   const links = [...head.matchAll(/<link\b[^>]*>/gi)].map(m => attrs(m[0]));
@@ -72,7 +78,7 @@ export function inspectPage(html, headers, canonicalUrl) {
   const descriptions = metas.filter(m => m.name?.toLowerCase() === 'description');
   const robots = [...metas.filter(m => /^(robots|googlebot|bingbot)$/i.test(m.name || '')).map(m => m.content || ''), headers.get('x-robots-tag') || ''];
   const errors = [];
-  if (canonicals.length !== 1 || canonicals[0] !== canonicalUrl) errors.push('canonical expected ' + canonicalUrl + '; got ' + canonicals.join(', '));
+  if (canonicals.length !== 1 || !sameCanonical(canonicals[0], canonicalUrl)) errors.push('canonical expected ' + canonicalUrl + '; got ' + canonicals.join(', '));
   const title = decode(titles[0]?.[1] || '').trim();
   if (titles.length !== 1 || !title) errors.push('missing/duplicate title');
   if (descriptions.length !== 1 || !descriptions[0].content?.trim()) errors.push('missing/duplicate description');

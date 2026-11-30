@@ -17,4 +17,7 @@ assert.deepEqual(inspectPage(html, new Headers(), origin + '/').errors, []);
 assert(inspectPage(html, new Headers({'x-robots-tag':'noindex'}), origin + '/').errors.length);
 assert(inspectPage(html.replace('{"name":"Trivio"}','bad'), new Headers(), origin + '/').errors.length);
 assert(inspectPage(html.replace('</head>', '<link rel="canonical" href="' + origin + '/"></head>'), new Headers(), origin + '/').errors.length);
+assert.deepEqual(inspectPage(html.replace('href="' + origin + '/"', 'href="' + origin + '"'), new Headers(), origin + '/').errors, []);
+assert(inspectPage(html.replace('href="' + origin + '/"', 'href="' + origin + '/wrong"'), new Headers(), origin + '/').errors.length);
+assert(inspectPage(html.replace('href="' + origin + '/"', 'href="' + origin + '/places/"'), new Headers(), origin + '/places').errors.length);
 console.log('HTTP SEO validator unit checks passed');
