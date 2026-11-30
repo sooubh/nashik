@@ -18,8 +18,8 @@ import { safeJsonLd } from '@/lib/utils';
 import { constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Trivio · Nashik Travel Guide, Temples & Vineyards',
-  description: 'Explore sacred Trimbakeshwar Jyotirlinga, Sula wine estates, Harihar fort treks, and waterfalls with verified 2026 timings, costs, maps & offline guides.',
+  title: 'Nashik Travel Guide: Temples, Forts & Vineyards',
+  description: 'Explore Trimbakeshwar, Sula Vineyards, Harihar Fort and Nashik waterfalls. Find travel guides, timings, entry fees, maps and the Trivio app.',
   path: '/',
   ogType: 'website',
   ogImage: '/images/destinations/trimbakeshwar-temple.webp',

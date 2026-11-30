@@ -28,14 +28,14 @@ check('src/lib/seo.ts exists and exports constructMetadata', seoTs.includes('exp
 check('src/lib/seo.ts exports formatSeoTitle', seoTs.includes('export function formatSeoTitle'));
 check('src/lib/seo.ts exports formatSeoDescription', seoTs.includes('export function formatSeoDescription'));
 check('src/lib/seo.ts handles absolute canonicals', seoTs.includes('canonicalUrl = `${SITE_CONFIG.canonicalUrl}${cleanPath}`'));
-check('src/lib/seo.ts produces hreflang alternates (en, mr, hi, x-default)', seoTs.includes('x-default') && seoTs.includes('mr') && seoTs.includes('hi'));
+check('src/lib/seo.ts uses route-aware hreflang', seoTs.includes('getLocalizedPaths(cleanPath)'));
 check('src/lib/seo.ts formats OpenGraph images with width 1200 & height 630', seoTs.includes('width: 1200') && seoTs.includes('height: 630'));
 
 // 2. Schema.org JSON-LD (src/lib/schema.ts)
 const schemaTs = fs.readFileSync(path.join(ROOT_DIR, 'src/lib/schema.ts'), 'utf8');
 check('schema.ts exports generateBlogPostingSchema with @type BlogPosting', schemaTs.includes('@type\': \'BlogPosting\''));
 check('schema.ts generateBlogPostingSchema includes headline & description', schemaTs.includes('headline:') && schemaTs.includes('description:'));
-check('schema.ts generateBlogPostingSchema includes datePublished & dateModified', schemaTs.includes('datePublished:') && schemaTs.includes('dateModified:'));
+check('schema.ts includes publication date without fabricated modification date', schemaTs.includes('datePublished:') && !schemaTs.includes("dateModified: '2026-01-15"));
 check('schema.ts generateBlogPostingSchema includes author Organization', schemaTs.includes('author:') && schemaTs.includes('@type\': \'Organization\''));
 check('schema.ts generateBlogPostingSchema includes publisher with logo', schemaTs.includes('publisher:') && schemaTs.includes('ImageObject'));
 check('schema.ts generateBlogPostingSchema includes mainEntityOfPage', schemaTs.includes('mainEntityOfPage:'));
@@ -49,7 +49,7 @@ check('layout.tsx links manifest.webmanifest', layoutTs.includes('rel="manifest"
 check('layout.tsx removes deprecated meta keywords array', !layoutTs.includes('keywords: ['));
 check('layout.tsx has NO revisit-after', !layoutTs.includes('revisit-after'));
 check('layout.tsx has NO rel prev/next', !layoutTs.includes('rel="prev"') && !layoutTs.includes('rel="next"'));
-check('layout.tsx has absolute canonical', layoutTs.includes('canonical: `${SITE_CONFIG.canonicalUrl}/`'));
+check('layout.tsx does not inherit a homepage canonical on unrelated routes', !layoutTs.includes('canonical:'));
 
 // 4. Landing Page (src/app/page.tsx) with Blogs & Details
 const homeTs = fs.readFileSync(path.join(ROOT_DIR, 'src/app/page.tsx'), 'utf8');

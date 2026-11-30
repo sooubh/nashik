@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ogType: 'article',
     ogImage: post.heroImage,
     publishedTime: `${post.publishedDate}T08:00:00+05:30`,
-    modifiedTime: '2026-01-15T12:00:00+05:30',
     author: post.author,
     locale: 'hi',
   });

@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "validate:build": "node scripts/build-validator.mjs",
-    "indexnow": "node scripts/ping-indexnow.mjs"
+    "indexnow": "node scripts/ping-indexnow.mjs",
+    "test:seo": "node scripts/test-seo-integrity.cjs"
   },
   "repository": {
     "type": "git",

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Globe } from 'lucide-react';
 import { Locale } from '@/types/content';
+import { getLocalizedPaths } from '@/lib/localized-routes';
 
 interface LanguageSwitcherProps {
   currentLocale: Locale;
@@ -13,18 +14,13 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   const pathname = usePathname();
 
-  // Strip existing locale prefix to get base path
-  let basePath = pathname;
-  if (basePath.startsWith('/mr')) {
-    basePath = basePath.slice(3) || '/';
-  } else if (basePath.startsWith('/hi')) {
-    basePath = basePath.slice(3) || '/';
-  }
+  const routes = getLocalizedPaths(pathname);
+  if (!routes) return null;
 
   const languages = [
-    { code: 'en' as Locale, label: 'EN', fullName: 'English', path: basePath },
-    { code: 'mr' as Locale, label: 'मराठी', fullName: 'मराठी', path: `/mr${basePath === '/' ? '' : basePath}` },
-    { code: 'hi' as Locale, label: 'हिंदी', fullName: 'हिंदी', path: `/hi${basePath === '/' ? '' : basePath}` },
+    { code: 'en' as Locale, label: 'EN', fullName: 'English', path: routes.en },
+    { code: 'mr' as Locale, label: 'मराठी', fullName: 'मराठी', path: routes.mr },
+    { code: 'hi' as Locale, label: 'हिंदी', fullName: 'हिंदी', path: routes.hi },
   ];
 
   return (
