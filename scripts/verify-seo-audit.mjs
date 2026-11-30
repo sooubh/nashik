@@ -35,7 +35,7 @@ check('src/lib/seo.ts formats OpenGraph images with width 1200 & height 630', se
 const schemaTs = fs.readFileSync(path.join(ROOT_DIR, 'src/lib/schema.ts'), 'utf8');
 check('schema.ts exports generateBlogPostingSchema with @type BlogPosting', schemaTs.includes('@type\': \'BlogPosting\''));
 check('schema.ts generateBlogPostingSchema includes headline & description', schemaTs.includes('headline:') && schemaTs.includes('description:'));
-check('schema.ts generateBlogPostingSchema includes datePublished & dateModified', schemaTs.includes('datePublished:') && schemaTs.includes('dateModified:'));
+check('schema.ts includes publication date without fabricated modification date', schemaTs.includes('datePublished:') && !schemaTs.includes("dateModified: '2026-01-15"));
 check('schema.ts generateBlogPostingSchema includes author Organization', schemaTs.includes('author:') && schemaTs.includes('@type\': \'Organization\''));
 check('schema.ts generateBlogPostingSchema includes publisher with logo', schemaTs.includes('publisher:') && schemaTs.includes('ImageObject'));
 check('schema.ts generateBlogPostingSchema includes mainEntityOfPage', schemaTs.includes('mainEntityOfPage:'));

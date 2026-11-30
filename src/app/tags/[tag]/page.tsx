@@ -19,6 +19,8 @@ interface TagPageProps {
   };
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = getAllTagSlugs();
   return slugs.map((tag) => ({ tag }));
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     '/images/destinations/sula-vineyards.webp';
 
   return constructMetadata({
-    title: `${tagData.name} in Nashik: Top Places, Guides & Itineraries (2026)`,
+    title: `${tagData.name} in Nashik: Top Places, Guides & Itineraries`,
     description: tagData.description,
     path: `/tags/${tagData.slug}`,
     noindex: !isIndexed,

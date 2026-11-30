@@ -183,7 +183,6 @@ export function generateBlogPostingSchema(
     url,
     image: [imageUrl],
     datePublished: `${post.publishedDate}T08:00:00+05:30`,
-    dateModified: '2026-01-15T12:00:00+05:30',
     author: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
